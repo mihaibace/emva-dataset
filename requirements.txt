@@ -1,1 +1,1 @@
-opencv-python==4.2.0.34
+opencv-python==5.0.0.93

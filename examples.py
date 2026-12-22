@@ -6,14 +6,14 @@ import cv2
 def getVideoTimestamps(video_path):
     cap = cv2.VideoCapture(video_path)
 
-    # Get first timestamp, convert to nanoseconds
-    timestamps = [cap.get(cv2.CAP_PROP_POS_MSEC) * 1_000_000]
+    # Initialise the list of video timestamps
+    timestamps = []
 
-    # Iterate though all frames
+    # Iterate through all frames
     while (cap.isOpened()):
         valid, _ = cap.read()
         if valid:
-            # Log and convert to nanoseconds
+            # Retrieve frame timestamp and convert to nanoseconds
             timestamps.append(cap.get(cv2.CAP_PROP_POS_MSEC) * 1_000_000)
         else:
             break
@@ -74,7 +74,7 @@ def analyseOrientation(account_path, recording, session):
             print("Duration of video recording and logs mismatches by", str(round(abs(timestamps[-1] - video_length) / 1_000_000, 1)) + "ms")
 
             # Init values
-            dev_index = 0
+            dev_index = -1
             orientation = "UNKNOWN"
 
             # Iterate though all timestamps of video
@@ -86,7 +86,7 @@ def analyseOrientation(account_path, recording, session):
                     if device_data[dev_index+1]["time"] <= time:
                         dev_index += 1
 
-                        # Check if log entry is a orientation change
+                        # Check if log entry is an orientation change
                         if device_data[dev_index]["event"] == "ACTION_SCREEN_ORIENTATION_CHANGE" and isValidOrientationChange(device_data, dev_index):
                             # Possible values are 'PORTRAIT', 'REVERSE LANDSCAPE', 'REVERSE PORTRAIT', and 'LANDSCAPE'
                             orientation = device_data[dev_index]["val"]
@@ -131,7 +131,7 @@ def analyseApplication(account_path, recording, session):
             application_data.insert(0, dummy)
             app_index = 0
 
-            # Iterate though all timestamps of video
+            # Iterate through all timestamps of video
             for t in timestamps:
                 time = start_time + t
 
@@ -182,7 +182,7 @@ def analyseActivity(account_path, recording, session):
             # Init values
             activity_index = 0
 
-            # Iterate though all timestamps of video
+            # Iterate through all timestamps of video
             for t in timestamps:
                 time = start_time + t
 
@@ -206,10 +206,11 @@ def analyseActivity(account_path, recording, session):
                 print('Time:', str(round(t / 1_000_000_000, 2)) + "s", ', Activities:', temp)
 
 if __name__ == '__main__':
-    account = "/media/sander/HDD/ALL_DATA/fd249093-60d2-4d4f-99d0-3e98954f7711"
+    # Change to corresponding folder
+    account = "/path/to/account/fd249093-60d2-4d4f-99d0-3e98954f7711"
     recording = 2
     session= 0
 
     analyseApplication(account, recording, session)
-    #analyseActivity(account, recording, session)
-    #analyseOrientation(account, recording, session)
+    # analyseActivity(account, recording, session)
+    # analyseOrientation(account, recording, session)

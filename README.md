@@ -1,16 +1,24 @@
 # EMVA Dataset
-A code repository to complement the EMVA dataset (www.emva-dataset.org)
+
+A code repository to complement the EMVA dataset (www.emva-dataset.org).
 
 ### Sample Code
-This repository provides sample code that aims to facilitate the use of the Everyday Mobile Visual Attention (EMVA) dataset. 
-In this dataset, we have collected videos from the front-facing camera of smartphones as well as associated meta data to better understand visual attention and mobile phone usage, in general.
+
+This repository provides sample code to facilitate the use of the Everyday Mobile Visual Attention (EMVA) dataset. The dataset contains videos collected using the front-facing cameras of smartphones, as well as associated metadata, to better understand visual attention and mobile phone usage in everyday life.
+
+The sample code is intended for illustrative purposes and serves as a starting point for data analysis. It is provided as is, is not actively maintained, and may require adaptation and validation depending on the intended use.
 
 ### Installing Dependencies
-The code samples require a Python environment (tested with version 3.7) and the OpenCV python package.
+
+The code samples require a Python environment and the OpenCV Python package. The code was originally developed using Python 3.7 and OpenCV 4.2.0 and was subsequently tested with Python 3.14.11 and OpenCV 5.0.0.93 (December 2026).
+
 For easier management of different Python environments and dependencies, we recommend Anaconda (https://anaconda.org).
 
-Once the Python environment has been set up, please install the required dependencies using the following command: `pip install -r requirements.txt`. 
-This will install the correct OpenCV version, i.e. the one we have tested. Other versions of OpenCV should also work.
+Once the Python environment has been set up, please install the required dependencies using the following command:
+
+`pip install -r requirements.txt`
+
+This will install the tested version of the OpenCV Python package. Other versions of OpenCV may also work.
 
 ### Running the Sample Code
 
